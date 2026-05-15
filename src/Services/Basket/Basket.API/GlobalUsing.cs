@@ -1,0 +1,14 @@
+﻿global using Basket.API.Models;
+global using BuildingBlocks.CQRS;
+global using Carter;
+global using MediatR;
+global using Mapster;
+global using FluentValidation;
+global using BuildingBlocks.Behaviour;
+global using BuildingBlocks.Exceptions;
+global using Basket.API.Exceptions;
+global using Marten;
+global using Basket.API.Basket;
+global using Microsoft.Extensions.Caching.Distributed;
+global using System.Text.Json;
+global using Basket.API.Dtos;

@@ -1,0 +1,16 @@
+﻿global using Microsoft.AspNetCore.Identity;
+global using Microsoft.EntityFrameworkCore;
+global using Identity.API.Models;
+global using Identity.API.Data;
+global using Carter;
+global using MediatR;
+global using Mapster;
+global using BuildingBlocks.CQRS;
+global using BuildingBlocks.Behaviour;
+global using BuildingBlocks.Exceptions;
+global using System.Security.Claims;
+global using System.Text;
+global using Microsoft.IdentityModel.Tokens;
+global using System.IdentityModel.Tokens.Jwt;
+global using Microsoft.AspNetCore.Authentication.JwtBearer;
+global using BuildingBlocks.Exceptions.Handler;

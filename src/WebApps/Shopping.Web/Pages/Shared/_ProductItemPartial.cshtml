@@ -1,0 +1,29 @@
+﻿@model Models.Catalog.ProductModel
+
+<div class="card">
+    <a asp-page="ProductDetail" asp-route-productId="@Model.Id"><img asp-append-version="true" class="card-img-top" src="~/images/product/@Model.ImageFile" alt=""></a>
+    <div class="card-body">
+        <h4 class="card-title"><a asp-page="ProductDetail" asp-route-productId="@Model.Id" class="color-main">@Model.Name</a></h4>
+        <p class="card-text">@Model.Description</p>
+        <div class="row">
+            <div class="col">
+                <p class="btn btn-danger btn-block">@Model.Price $</p>
+            </div>
+            <div class="col">
+
+                @*<a asp-page="Cart" asp-route-productId="@Model.Id" class="btn btn-success btn-block">Add to Cart</a>*@
+
+
+                <form asp-page-handler="AddToCart" method="post">
+                    <!-- Use a standard name attribute that matches your backend parameter name -->
+                    <input type="hidden" value="@Model.Id" name="productId" />
+
+                    <button type="submit" class="btn btn-success btn-block">
+                        Add to Cart
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div> 

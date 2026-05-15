@@ -1,0 +1,87 @@
+﻿@page
+@model Shopping.Web.Pages.ProductDetailModel
+@{
+    ViewData["Title"] = "Product Detail";
+}
+
+<div class="container">
+    <div class="row">
+        <div class="col">
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a asp-page="Index">Home</a></li>
+                    <li class="breadcrumb-item"><a asp-page="Product">Product</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">@Model.Product.Name</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row">
+        <div class="col-12 col-lg-6">
+            <div class="card bg-light mb-3">
+                <div class="card-body">
+                    <img class="img-fluid" src="~/images/product/@Model.Product.ImageFile" alt="@Model.Product.Name" />
+                    <p class="text-center mt-2">@Model.Product.Name</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+            <div class="card bg-light mb-3">
+                <div class="card-body">
+                    <p class="price h3 text-danger">@Model.Product.Price $</p>
+                    <p class="price_discounted text-muted"><del>@(Model.Product.Price + 120) $</del></p>
+
+                    <form asp-page-handler="AddToCart" method="post" id="add_cart_form">
+
+                        <div class="form-group">
+                            <label asp-for="Color">Color</label>
+                            <select asp-for="Color" class="custom-select">
+                                <option value="Black" selected>Black</option>
+                                <option value="Blue">Blue</option>
+                                <option value="Red">Red</option>
+                                <option value="Green">Green</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="Quantity">Quantity :</label>
+                            <div class="input-group mb-3">
+                                <input asp-for="Quantity" type="number" class="form-control" min="1" max="100">
+                            </div>
+                        </div>
+
+                        @* Use value attribute directly to ensure Guid is passed correctly *@
+                        <input type="hidden" value="@Model.Product.Id" name="productId" />
+
+                        <button type="submit" class="btn btn-success btn-lg btn-block text-uppercase">
+                            <i class="fa fa-shopping-cart"></i> Add To Cart
+                        </button>
+                    </form>
+
+                    <div class="product_rassurance mt-3">
+                        <ul class="list-inline text-center">
+                            <li class="list-inline-item mx-2"><i class="fa fa-truck fa-2x"></i><br /><small>Fast delivery</small></li>
+                            <li class="list-inline-item mx-2"><i class="fa fa-credit-card fa-2x"></i><br /><small>Secure payment</small></li>
+                            <li class="list-inline-item mx-2"><i class="fa fa-phone fa-2x"></i><br /><small>Contact Support</small></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card border-light mb-3">
+                <div class="card-header bg-primary text-white text-uppercase"><i class="fa fa-align-justify"></i> Description</div>
+                <div class="card-body">
+                    <p class="card-text">@Model.Product.Description</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

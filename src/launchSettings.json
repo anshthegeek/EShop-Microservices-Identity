@@ -1,0 +1,17 @@
+{
+  "profiles": {
+    "Docker Compose": {
+      "commandName": "DockerCompose",
+      "commandVersion": "1.0",
+      "serviceActions": {
+        "catalogapi": "StartDebugging",
+        "basket.api": "StartDebugging",
+        "discount.grpc": "StartDebugging",
+        "oredering.api": "StartDebugging",
+        "yarpapigateway": "StartDebugging",
+        "shopping.web": "StartDebugging",
+        "identity.api": "StartDebugging"
+      }
+    }
+  }
+}

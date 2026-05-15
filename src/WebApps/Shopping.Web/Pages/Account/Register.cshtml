@@ -1,0 +1,47 @@
+﻿@page
+@model Shopping.Web.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow border-0">
+                <div class="card-body p-4">
+                    <h3 class="text-center mb-4">Create Account (@Model.CurrentRole)</h3>
+
+                    <form method="post" asp-route-role="@Request.Query["role"]">
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="form-group mb-3">
+                            <label class="form-label" asp-for="RegisterData.FullName">Full Name</label>
+                            <input asp-for="RegisterData.FullName" class="form-control" placeholder="Enter your full name" />
+                            <span asp-validation-for="RegisterData.FullName" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="form-label" asp-for="RegisterData.Email">Email Address</label>
+                            <input asp-for="RegisterData.Email" type="email" class="form-control" placeholder="email@example.com" />
+                            <span asp-validation-for="RegisterData.Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label class="form-label" asp-for="RegisterData.Password">Password</label>
+                            <input asp-for="RegisterData.Password" type="password" class="form-control" placeholder="Minimum 6 characters" />
+                            <span asp-validation-for="RegisterData.Password" class="text-danger"></span>
+                            <small class="form-text text-muted">Use uppercase, numbers, and symbols for security.</small>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-2 shadow-sm">Register</button>
+                    </form>
+
+                    <div class="mt-4 text-center">
+                        <p class="mb-0">Already have an account? <a asp-page="Login" class="text-decoration-none">Sign In</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
