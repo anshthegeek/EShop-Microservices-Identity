@@ -10,18 +10,20 @@
         <p class="lead text-muted mb-0">Contact Page build with Bootstrap 4 !</p>
     </div>
 </section>
+
 <div class="container">
     <div class="row">
         <div class="col">
             <nav aria-label="breadcrumb">
                 <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item"><a href="/">Home</a></li>
                     <li class="breadcrumb-item active" aria-current="page">Contact</li>
                 </ol>
             </nav>
         </div>
     </div>
 </div>
+
 <div class="container">
     <div class="row">
         <div class="col">
@@ -30,20 +32,34 @@
                     <i class="fa fa-envelope"></i> Contact us.
                 </div>
                 <div class="card-body">
-                    <form>
+
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <i class="fa fa-check-circle mr-1"></i> @TempData["SuccessMessage"]
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                    }
+
+                    <form method="post">
                         <div class="form-group">
                             <label for="name">Name</label>
-                            <input type="text" class="form-control" id="name" aria-describedby="emailHelp" placeholder="Enter name" required>
+                            <input type="text" asp-for="ContactForm.Name" class="form-control" id="name" placeholder="Enter name" required>
                         </div>
+
                         <div class="form-group">
                             <label for="email">Email address</label>
-                            <input type="email" class="form-control" id="email" aria-describedby="emailHelp" placeholder="Enter email" required>
+                            <input type="email" asp-for="ContactForm.Email" class="form-control" id="email" placeholder="Enter email" required>
                             <small id="emailHelp" class="form-text text-muted">We'll never share your email with anyone else.</small>
                         </div>
+
                         <div class="form-group">
                             <label for="message">Message</label>
-                            <textarea class="form-control" id="message" rows="6" required></textarea>
+                            <textarea asp-for="ContactForm.Message" class="form-control" id="message" rows="6" placeholder="Enter message" required></textarea>
                         </div>
+
                         <div class="mx-auto">
                             <button type="submit" class="btn btn-primary text-right">Submit</button>
                         </div>
@@ -51,6 +67,7 @@
                 </div>
             </div>
         </div>
+
         <div class="col-12 col-sm-4">
             <div class="card bg-light mb-3">
                 <div class="card-header bg-success text-white text-uppercase"><i class="fa fa-home"></i> Address</div>
@@ -60,13 +77,8 @@
                     <p>France</p>
                     <p>Email : email@example.com</p>
                     <p>Tel. +33 12 56 11 51 84</p>
-
                 </div>
-
             </div>
         </div>
     </div>
 </div>
-
-
-

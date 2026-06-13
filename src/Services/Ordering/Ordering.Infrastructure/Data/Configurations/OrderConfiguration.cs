@@ -64,7 +64,7 @@ public  class OrderConfiguration : IEntityTypeConfiguration<Order>
                  .IsRequired();
 
                  addressBuilder.Property(a => a.ZipCode)
-                 .HasMaxLength(5)
+                 .HasMaxLength(6)
                  .IsRequired(); 
 
              });
@@ -99,7 +99,7 @@ public  class OrderConfiguration : IEntityTypeConfiguration<Order>
                 .IsRequired();
 
                 addressBuilder.Property(a => a.ZipCode)
-                .HasMaxLength(5)
+                .HasMaxLength(6)
                 .IsRequired();
 
             });

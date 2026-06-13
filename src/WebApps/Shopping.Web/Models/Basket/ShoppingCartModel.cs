@@ -4,7 +4,10 @@ public class ShoppingCartModel
 {
     public string UserName { get; set; } = default!;
     public List<ShoppingCartItemModel> Items { get; set; } = new();
-    public decimal TotalPrice => Items.Sum(x => x.Price * x.Quantity);
+    
+    // FIXED: Converted to a standard auto-property so it can receive 
+    // the true backend-calculated, discounted total price from the Basket.API JSON payload.
+    public decimal TotalPrice { get; set; }
 }
 
 public class ShoppingCartItemModel
@@ -16,10 +19,13 @@ public class ShoppingCartItemModel
     public string ProductName { get; set; } = default!;
 }
 
-// wrapper classes
+// Wrapper classes for API request/response matching contracts
 public record GetBasketResponse(ShoppingCartModel Cart);
 
 public record StoreBasketRequest(ShoppingCartModel Cart);
-public record StoreBasketResponse(string UserName);
+
+// FIXED: Included the Cart object within the response structure so that 
+// updates to individual item prices and final calculation totals sync perfectly with the UI.
+public record StoreBasketResponse(string UserName, ShoppingCartModel Cart);
 
 public record DeleteBasketResponse(bool IsSuccess);

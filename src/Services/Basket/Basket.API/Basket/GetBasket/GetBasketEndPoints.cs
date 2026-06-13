@@ -3,7 +3,7 @@
 using System.Security.Claims;
 using Mapster;
 using MediatR;
-using Carter; 
+using Carter;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
@@ -17,18 +17,21 @@ public class GetBasketEndPoints : ICarterModule
         app.MapGet("/basket", async (ISender sender, ClaimsPrincipal user) =>
         {
             // 1. Robustly extract the UserName from the token
-            var userName = user.Identity?.Name
-                           ?? user.FindFirst("name")?.Value
-                           ?? user.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            var rawUserName = user.Identity?.Name
+                               ?? user.FindFirst("name")?.Value
+                               ?? user.FindFirst(ClaimTypes.NameIdentifier)?.Value;
 
-            if (string.IsNullOrEmpty(userName))
+            if (string.IsNullOrEmpty(rawUserName))
             {
                 return Results.Unauthorized();
             }
 
+            // FIXED: Force lowercase and trim spaces to ensure Redis lookups match StoreBasket perfectly
+            var userName = rawUserName.ToLower().Trim();
+
             try
             {
-                // 2. Query the basket using the verified name
+                // 2. Query the basket using the normalized, case-insensitive name
                 var result = await sender.Send(new GetBasketQuery(userName));
 
                 // 3. If the basket is null (deleted after checkout), return a fresh empty cart
@@ -54,4 +57,4 @@ public class GetBasketEndPoints : ICarterModule
         .WithDescription("Retrieves the shopping cart specifically for the authenticated identity.")
         .RequireAuthorization();
     }
-}   
+}

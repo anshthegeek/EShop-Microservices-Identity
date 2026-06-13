@@ -20,7 +20,7 @@ public class CatalogInitialData : IInitialData
         new Product()
         {
             Id = new Guid("5334c996-8457-4cf0-815c-ed2b77c4ff61"),
-            Name = "IPhone X",
+            Name = "IPhone XI",
             Description = "This is my phone",
             ImageFile = "product-1.png",
             Price = 9503,
@@ -41,7 +41,7 @@ public class CatalogInitialData : IInitialData
         new Product()
         {
             Id = new Guid("019c2e0b-408c-42ce-a8b8-48e88665a13c"),
-            Name = "Samsung",
+            Name = "Samsung 10",
             Description = "This is my phone",
             ImageFile = "product-3.png",
             Price = 9503,

@@ -10,14 +10,14 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Discount.Grpc.Migrations
 {
     [DbContext(typeof(DiscountContext))]
-    [Migration("20260319164621_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20260530052756_InitialDiscountSeed")]
+    partial class InitialDiscountSeed
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "8.0.1");
+            modelBuilder.HasAnnotation("ProductVersion", "8.0.4");
 
             modelBuilder.Entity("Discount.Grpc.Models.Coupon", b =>
                 {
@@ -44,16 +44,51 @@ namespace Discount.Grpc.Migrations
                         new
                         {
                             ID = 1,
-                            Amount = 150,
+                            Amount = 300,
                             Description = "IPhone Discount",
-                            ProductName = "IPhone XI"
+                            ProductName = "IPhone X"
                         },
                         new
                         {
                             ID = 2,
                             Amount = 90,
                             Description = "Samsung Discount",
-                            ProductName = "Samsung 10"
+                            ProductName = "Samsung"
+                        },
+                        new
+                        {
+                            ID = 3,
+                            Amount = 100,
+                            Description = "Xiaomi Discount",
+                            ProductName = "Xiaomi Mi"
+                        },
+                        new
+                        {
+                            ID = 4,
+                            Amount = 50,
+                            Description = "Redmi Discount",
+                            ProductName = "Redmi"
+                        },
+                        new
+                        {
+                            ID = 5,
+                            Amount = 120,
+                            Description = "OnePlus Discount",
+                            ProductName = "OnePlus"
+                        },
+                        new
+                        {
+                            ID = 6,
+                            Amount = 80,
+                            Description = "Huawei Discount",
+                            ProductName = "Huawei Plus"
+                        },
+                        new
+                        {
+                            ID = 7,
+                            Amount = 46,
+                            Description = "Namit Discount",
+                            ProductName = "Namit"
                         });
                 });
 #pragma warning restore 612, 618

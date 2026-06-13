@@ -1,17 +1,17 @@
-﻿
-using Discount.Grpc;
+﻿using Discount.Grpc;
 
 namespace Basket.API.Basket.StoreBasket;
 
 public record StoreBasketCommand(ShoppingCart Cart) : ICommand<StoreBasketResult>;
-public record StoreBasketResult(string UserName);
+public record StoreBasketResult(string UserName, ShoppingCart Cart);
+
 public class StoreBasketCommandValidator : AbstractValidator<StoreBasketCommand>
 {
     public StoreBasketCommandValidator()
     {
         RuleFor(x => x.Cart).NotNull().WithMessage("Cart can not be null");
         RuleFor(x => x.Cart.UserName).NotEmpty().WithMessage("UserName is required");
-            }
+    }
 }
 
 public class StoreBasketCommandHandler
@@ -20,21 +20,32 @@ public class StoreBasketCommandHandler
 {
     public async Task<StoreBasketResult> Handle(StoreBasketCommand command, CancellationToken cancellationToken)
     {
-        await DeductDiscount(command.Cart, cancellationToken); 
+        // 1. Calculate the stable total price on the backend before caching
+        await CalculateBasketTotal(command.Cart, cancellationToken);
 
-         // store basket in database (use Marten upsert - if exist = update, if not insert any record update cache
+        // 2. Persist the state directly to the database cache
         await repository.StoreBasket(command.Cart, cancellationToken);
 
-        return new StoreBasketResult(command.Cart.UserName);
+        return new StoreBasketResult(command.Cart.UserName, command.Cart);
     }
- 
-    private async Task DeductDiscount(ShoppingCart cart,CancellationToken cancellationToken)
+
+    private async Task CalculateBasketTotal(ShoppingCart cart, CancellationToken cancellationToken)
     {
-        // communicate with Discount.Grpc and calculate latest prices of products into sc
-        foreach(var item in cart.Items)
+        decimal runningTotal = 0;
+
+        foreach (var item in cart.Items)
         {
-            var coupon = await discountProto.GetDiscountAsync(new GetDiscountRequest { ProductName = item.ProductName }, cancellationToken: cancellationToken);
-            item.Price -= coupon.Amount;
+            var coupon = await discountProto.GetDiscountAsync(
+                new GetDiscountRequest { ProductName = item.ProductName },
+                cancellationToken: cancellationToken);
+
+            // 💡 PRODUCTION FIX: Calculate the true discounted total for this item 
+            // without modifying the base item.Price field inside the database cache record.
+            decimal discountAmount = (decimal)coupon.Amount;
+            runningTotal += ((item.Price - discountAmount) * item.Quantity);
         }
+
+        // Assign the aggregated sum to the total property
+        cart.TotalPrice = runningTotal;
     }
 }

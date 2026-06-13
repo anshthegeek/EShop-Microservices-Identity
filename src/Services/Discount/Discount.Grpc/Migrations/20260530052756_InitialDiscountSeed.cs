@@ -7,7 +7,7 @@
 namespace Discount.Grpc.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreate : Migration
+    public partial class InitialDiscountSeed : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -32,8 +32,13 @@ namespace Discount.Grpc.Migrations
                 columns: new[] { "ID", "Amount", "Description", "ProductName" },
                 values: new object[,]
                 {
-                    { 1, 150, "IPhone Discount", "IPhone XI" },
-                    { 2, 90, "Samsung Discount", "Samsung 10" }
+                    { 1, 300, "IPhone Discount", "IPhone X" },
+                    { 2, 90, "Samsung Discount", "Samsung" },
+                    { 3, 100, "Xiaomi Discount", "Xiaomi Mi" },
+                    { 4, 50, "Redmi Discount", "Redmi" },
+                    { 5, 120, "OnePlus Discount", "OnePlus" },
+                    { 6, 80, "Huawei Discount", "Huawei Plus" },
+                    { 7, 46, "Namit Discount", "Namit" }
                 });
         }
 

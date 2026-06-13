@@ -1,3 +1,8 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using Shopping.Web.Models;
+using Shopping.Web.Services;
+
 namespace Shopping.Web.Pages;
 
 public class ProductDetailModel(
@@ -10,10 +15,10 @@ public class ProductDetailModel(
     public ProductModel Product { get; set; } = default!;
 
     [BindProperty]
-    public string Color { get; set; } = "Black"; // Default value
+    public string Color { get; set; } = "Black";
 
     [BindProperty]
-    public int Quantity { get; set; } = 1; // Default value
+    public int Quantity { get; set; } = 1;
 
     public async Task<IActionResult> OnGetAsync(Guid productId)
     {
@@ -28,38 +33,28 @@ public class ProductDetailModel(
         return Page();
     }
 
-    public async Task<IActionResult> OnPostAddToCartAsync(Guid productId)
+    // 🌟 FIXED: Accepting dynamic inputs from the HTML form post payload
+    public async Task<IActionResult> OnPostAddToCartAsync(Guid productId, string productName, decimal price)
     {
-        logger.LogInformation("Add to cart button clicked for ProductId: {ProductId}", productId);
+        logger.LogInformation("Add to cart button clicked for Product: {ProductName} ({ProductId})", productName, productId);
 
-        // 1. Security Check
         if (User.Identity?.IsAuthenticated != true)
         {
             return RedirectToPage("/Account/Login");
         }
 
-        // 2. Fetch Product (Ensure the Guid isn't empty)
-        var productResponse = await catalogService.GetProduct(productId);
-        if (productResponse?.Product == null)
-        {
-            logger.LogWarning("Could not find product with ID: {ProductId}", productId);
-            return RedirectToPage("Error");
-        }
-
-        // 3. Load user basket using the shared identity logic
         var basket = await basketService.LoadUserBasket(httpContextAccessor);
 
-        // 4. Add item with bound properties
+        // Add item using parameters populated by the form values
         basket.Items.Add(new ShoppingCartItemModel
         {
             ProductId = productId,
-            ProductName = productResponse.Product.Name,
-            Price = productResponse.Product.Price,
+            ProductName = productName,
+            Price = price,
             Quantity = Quantity > 0 ? Quantity : 1,
             Color = string.IsNullOrEmpty(Color) ? "Black" : Color
         });
 
-        // 5. CRITICAL: Save to the API
         await basketService.StoreBasket(new StoreBasketRequest(basket));
 
         return RedirectToPage("Cart");

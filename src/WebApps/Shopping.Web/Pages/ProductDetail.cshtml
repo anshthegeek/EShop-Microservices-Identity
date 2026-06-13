@@ -54,8 +54,9 @@
                             </div>
                         </div>
 
-                        @* Use value attribute directly to ensure Guid is passed correctly *@
                         <input type="hidden" value="@Model.Product.Id" name="productId" />
+                        <input type="hidden" value="@Model.Product.Name" name="productName" />
+                        <input type="hidden" value="@Model.Product.Price" name="price" />
 
                         <button type="submit" class="btn btn-success btn-lg btn-block text-uppercase">
                             <i class="fa fa-shopping-cart"></i> Add To Cart

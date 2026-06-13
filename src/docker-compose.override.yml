@@ -171,6 +171,7 @@ services:
     depends_on:
       - catalogapi
       - basket.api
+      - discount.grpc
       - oredering.api
       - identity.api
     ports:
@@ -192,6 +193,7 @@ services:
       - ApiSettings__GatewayAddress=http://yarpapigateway:8080
     depends_on:
       - yarpapigateway
+      - messagebroker
     ports:
       - "6005:8080"
       - "6065:8081"

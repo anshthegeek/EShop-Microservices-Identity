@@ -15,6 +15,7 @@ public class ApplicationDbContext:DbContext,IApplicationDbContext
     public DbSet<Product> Products => Set<Product>();
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
+    public DbSet<ContactSubmission> ContactSubmissions => Set<ContactSubmission>();
 
 
     protected override void OnModelCreating(ModelBuilder builder)
